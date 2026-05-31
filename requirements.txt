@@ -1,10 +1,11 @@
-cookiecutter
-
-ipykernel
-
 torch
 torchvision
 
-numpy
+matplotlib
+seaborn
 
-dvc
+tqdm 
+
+fastapi
+uvicorn
+
