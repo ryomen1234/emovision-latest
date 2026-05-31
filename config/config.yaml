@@ -1,0 +1,19 @@
+data_paths:
+  raw_dir_path: data/raw
+
+data_validation:
+  allowed_extensions:
+    - .png
+
+  expected_classes:
+    - angry
+    - disgusted
+    - fearful
+    - happy
+    - neutral
+    - sad
+    - surprised
+
+  splits:
+    - train
+    - test
