@@ -1,0 +1,40 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "CPython 3.12.10",
+  "startedAt": "2026-06-03T17:59:50.130676Z",
+  "program": "e:\\project_archive\\emovision\\notebooks\\02_model_training.ipynb",
+  "codePath": "e:\\project_archive\\emovision\\notebooks\\02_model_training.ipynb",
+  "codePathLocal": "notebooks\\02_model_training.ipynb",
+  "git": {
+    "remote": "https://github.com/ryomen1234/emovision-latest.git",
+    "commit": "0d069780bf31f0337c57b7480ae57e844d683c89"
+  },
+  "email": "h41497254@gmail.com",
+  "root": "e:\\project_archive\\emovision",
+  "host": "LAPTOP-NB232TV9",
+  "executable": "e:\\project_archive\\emovision\\venv\\Scripts\\python.exe",
+  "cpu_count": 4,
+  "cpu_count_logical": 8,
+  "gpu": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_count": 1,
+  "disk": {
+    "/": {
+      "total": "346030075904",
+      "used": "160799989760"
+    }
+  },
+  "memory": {
+    "total": "17008959488"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA GeForce GTX 1650 Ti",
+      "memoryTotal": "4294967296",
+      "cudaCores": 1024,
+      "architecture": "Turing",
+      "uuid": "GPU-5c95e67f-a927-4c4a-4fb8-4273a5049faa"
+    }
+  ],
+  "cudaVersion": "12.9",
+  "writerId": "jklnk731ukxqdj89luee1ke62z3t4gro"
+}
