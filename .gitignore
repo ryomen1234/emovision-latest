@@ -1,5 +1,6 @@
 venv
 
+wandb/
 
 data/raw
 data/processed
