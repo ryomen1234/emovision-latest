@@ -1,11 +1,11 @@
 from pathlib import Path 
 
-from src.components.transform import get_transform
+from src.transform import get_transform
 from torchvision.datasets import ImageFolder
 
 def get_dataset(config):
 
-    data_path = config["data_paths"]["raw_dir_path"]
+    data_path = config.data_paths.raw_dir_path
     train_dir_path = data_path / "train"
     test_dir_path = data_path / "test"
     
@@ -25,7 +25,7 @@ def get_dataset(config):
 
     test_dataset = ImageFolder(
         root = test_dir_path,
-        transform = transform
+        transform= transform
     )
         
     return train_dataset, test_dataset

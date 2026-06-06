@@ -1,5 +1,6 @@
 data_paths:
   raw_dir_path: data/raw
+  model_path: artifacts/models
 
 data_validation:
   allowed_extensions:

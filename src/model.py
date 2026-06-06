@@ -6,7 +6,7 @@ def get_model():
     This function return the model.
     """
 
-    model = resnet18(weight="DEFAULT")
+    model = resnet18(weights="DEFAULT")
 
     for param in model.parameters():
         param.requires_grad = False 

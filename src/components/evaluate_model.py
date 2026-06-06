@@ -6,7 +6,6 @@ def validate(
         model,
         dataloader,
         criterion,
-        optimizer,
         device
 ):
     

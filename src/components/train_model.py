@@ -15,7 +15,8 @@ def train_epoch(
     total_sample = 0
 
     for x, y in dataloader:
-        x, y = x.to(device), y.to(device)
+        x = x.to(device)
+        y = y.to(device)
 
         logits = model(x)
         # print(y_pred.shape, "/n")
