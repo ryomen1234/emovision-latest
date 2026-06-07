@@ -1,9 +1,9 @@
-from torchvision.models import resnet18, ResNet18_Weights
+from torchvision.models import resnet18
 import torch.nn as nn
 
 def get_model():
     """
-    This function return the model.
+    This function return the resnet18 model.
     """
 
     model = resnet18(weights="DEFAULT")

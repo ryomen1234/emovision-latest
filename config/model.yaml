@@ -1,6 +1,0 @@
-lr:
-  values: [1e-4, 3e-4, 1e-3]
-
-weight_decay:
-  values: [1e-5, 1e-4, 5e-4]
-

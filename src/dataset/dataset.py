@@ -1,20 +1,22 @@
 from pathlib import Path 
 
-from src.transform import get_transform
+from src.transform.transform import get_transform
 from torchvision.datasets import ImageFolder
+from torch.utils.data import DataLoader
 
 def get_dataset(config):
+    """
+    this function create dataset and return dataloader.
+
+    args:
+    config: Config object
+    """
 
     data_path = config.data_paths.raw_dir_path
     train_dir_path = data_path / "train"
     test_dir_path = data_path / "test"
-    
-    if not data_path.exists():
-        raise FileNotFoundError(f"{data_path} directory not found.")
-    if not train_dir_path.exists():
-        raise FileNotFoundError(f"{train_dir_path} directory not found.")
-    if not test_dir_path.exists():
-        raise FileNotFoundError(f"{test_dir_path} directory not found.")
+
+    batch_size = config.training.batch_size
     
     transform = get_transform()
 
@@ -27,8 +29,11 @@ def get_dataset(config):
         root = test_dir_path,
         transform= transform
     )
-        
-    return train_dataset, test_dataset
+
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
+
+    return train_loader, test_loader
 
 
 

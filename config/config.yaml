@@ -1,3 +1,6 @@
+project:
+  name: emovision
+
 data_paths:
   raw_dir_path: data/raw
   model_path: artifacts/models
@@ -18,3 +21,23 @@ data_validation:
   splits:
     - train
     - test
+
+model:
+  name: resnet18
+  num_classes: 7
+
+training:
+  epochs: 1
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.001
+
+  optimizer: adamw
+
+  scheduler:
+    name: cosineannealinglr
+    T_max: 45
+
+  early_stopping:
+    patience: 5
+    monitor: val_loss
