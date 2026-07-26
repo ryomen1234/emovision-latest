@@ -4,3 +4,9 @@ wandb/
 
 data/raw
 data/processed
+
+# project metadata for understanding
+what_to_do.txt
+strong_point_of_projects.txt
+
+sample.py
