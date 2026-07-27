@@ -12,23 +12,18 @@ import tqdm
 
 class DataValidation:
     def __init__(self, config) -> None:
-        self.config = config 
-        self.raw_dir_path = self.config.data_paths.raw_dir_path
-        self.train_dir_path = self.raw_dir_path / "train"
-        self.test_dir_path = self.raw_dir_path / "test"
+        self.config = config
+        self.train_dir_path = config.dataset.train_dir
+        self.test_dir_path = config.dataset.test_dir
     
     def check_paths(self):
-        if not self.raw_dir_path.exists():
-            print(f"Path Error coun't found {self.raw_dir_path}")
-            raise FileExistsError(f"Path Error coun't found {self.raw_dir_path}")
-
         if not self.train_dir_path.exists():
             print(f"Path Error coun't found {self.train_dir_path}")
-            raise FileExistsError(f"Path Error coun't found {self.train_dir_path}")
+            raise FileNotFoundError(f"Path Error coun't found {self.train_dir_path}")
         
         if not self.test_dir_path.exists():
             print(f"Path Error coun't found {self.test_dir_path}")
-            raise FileExistsError(f"Path Error coun't found {self.test_dir_path}")
+            raise FileNotFoundError(f"Path Error coun't found {self.test_dir_path}")
     
     def check_class(self):
         expected_class = set(self.config.data_validation.expected_classes)
@@ -55,17 +50,17 @@ class DataValidation:
     
     def check_img(self, img_path_list):
             
-            currupted_files = []
+            corrupted_files = []
             
-            for img in img_path_list:
+            for img_path in img_path_list:
                 try:
-                    with Image.open(img) as img:
+                    with Image.open(img_path) as img:
                         img.load()
                 except Exception:
-                    currupted_files.append(str(img))
-                    print(f"Corrupted or invalid image: {img}")
+                    corrupted_files.append(str(img_path))
+                    print(f"Corrupted or invalid image: {img_path}")
             
-            return currupted_files
+            return corrupted_files
             
 
     def run(self):
@@ -87,7 +82,7 @@ class DataValidation:
 
         for split in splits:
             for cls in classes:
-                cls_path = self.raw_dir_path / split / cls 
+                cls_path = self.config.dataset.data_dir / split / cls
                 img_path = list(cls_path.glob("*"))
 
                 if len(img_path) == 0:

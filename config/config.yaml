@@ -24,8 +24,9 @@ experiment:
   device: cuda
 
 dataset:
+  data_dir: data/raw
   train_dir: data/raw/train
-  val_dir: data/raw/test
+  test_dir: data/raw/test
   num_classes: 7
 
 dataloader:

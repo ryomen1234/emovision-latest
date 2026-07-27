@@ -1,5 +1,5 @@
 from utils.load_config import load_config
-from src.components.data_validation import DataValidation
+from src.data.data_validation import DataValidation
 
 def test_data_validation():
 

@@ -1,6 +1,8 @@
 from typing import Literal
 from pydantic import BaseModel, Field
 
+from pathlib import Path
+
 
 class ProjectConfig(BaseModel):
     name: str
@@ -13,8 +15,9 @@ class ExperimentConfig(BaseModel):
 
 
 class DatasetConfig(BaseModel):
-    train_dir: str
-    val_dir: str
+    data_dir: Path
+    train_dir: Path
+    test_dir: Path
     num_classes: int = Field(gt=1)
 
 

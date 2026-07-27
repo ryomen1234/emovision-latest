@@ -4,7 +4,7 @@ from torch.utils.data import DataLoader
 from src.transform.transform import get_transform
 
 
-def get_dataset(config):
+def get_dataloader(config):
     """
     Creates train and validation dataloaders.
 
@@ -24,7 +24,7 @@ def get_dataset(config):
     )
 
     val_dataset = ImageFolder(
-        root=config.dataset.val_dir,
+        root=config.dataset.test_dir,
         transform=val_transform,
     )
 
