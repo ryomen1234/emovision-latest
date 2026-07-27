@@ -6,7 +6,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
 
-from src.model.model import get_model
+from src.model.model_factory import get_model
 from src.dataset.dataset import get_dataset
 from src.components.trainer import Trainer
 from src.components.evaluator import Evaluater

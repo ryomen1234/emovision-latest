@@ -1,7 +1,7 @@
 from PIL import Image
 import torch
 
-from src.model.model import get_model
+from src.model.model_factory import get_model
 from src.transform.transform import get_transform
 
 from config.labels import IDX_TO_CLASS

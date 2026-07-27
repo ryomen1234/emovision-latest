@@ -1,10 +1,6 @@
 project:
   name: emovision
 
-data_paths:
-  raw_dir_path: data/raw
-  model_path: artifacts/models
-
 data_validation:
   allowed_extensions:
     - .png
@@ -22,22 +18,45 @@ data_validation:
     - train
     - test
 
-model:
-  name: resnet18
+experiment:
+  name: benchmark_convnext
+  seed: 42
+  device: cuda
+
+dataset:
+  train_dir: data/raw/train
+  val_dir: data/raw/test
   num_classes: 7
 
-training:
-  epochs: 10
+dataloader:
   batch_size: 32
-  learning_rate: 0.001
-  weight_decay: 0.001
+  num_workers: 4
+  pin_memory: true
+  shuffle: true
 
-  optimizer: adamw
+model:
+  name: convnext_tiny
+  pretrained: true
+  num_classes: 7
 
-  scheduler:
-    name: cosineannealinglr
-    T_max: 45
+transfer_learning:
+  strategy: partial        # head | partial | full
 
-  early_stopping:
-    patience: 5
-    monitor: val_loss
+training:
+  epochs: 20
+
+optimizer:
+  name: AdamW
+  lr:
+    head: 0.001
+    partial: 0.0001
+    full: 0.00001
+  weight_decay: 0.0001
+
+scheduler:
+  name: CosineAnnealingLR
+  T_max: 20
+  eta_min: 0.000001
+
+loss:
+  name: CrossEntropyLoss

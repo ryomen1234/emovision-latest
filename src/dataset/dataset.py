@@ -1,39 +1,47 @@
-from pathlib import Path 
-
-from src.transform.transform import get_transform
 from torchvision.datasets import ImageFolder
 from torch.utils.data import DataLoader
 
+from src.transform.transform import get_transform
+
+
 def get_dataset(config):
     """
-    this function create dataset and return dataloader.
+    Creates train and validation dataloaders.
 
-    args:
-    config: Config object
+    Args:
+        config (Config): Loaded configuration object.
+
+    Returns:
+        tuple[DataLoader, DataLoader]:
+            (train_loader, val_loader)
     """
 
-    data_path = config.data_paths.raw_dir_path
-    train_dir_path = data_path / "train"
-    test_dir_path = data_path / "test"
-
-    batch_size = config.training.batch_size
-    
-    transform = get_transform()
+    train_transform, val_transform = get_transform()
 
     train_dataset = ImageFolder(
-    root = train_dir_path,
-    transform = transform
+        root=config.dataset.train_dir,
+        transform=train_transform,
     )
 
-    test_dataset = ImageFolder(
-        root = test_dir_path,
-        transform= transform
+    val_dataset = ImageFolder(
+        root=config.dataset.val_dir,
+        transform=val_transform,
     )
 
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
-    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=config.dataloader.batch_size,
+        shuffle=config.dataloader.shuffle,
+        num_workers=config.dataloader.num_workers,
+        pin_memory=config.dataloader.pin_memory,
+    )
 
-    return train_loader, test_loader
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=config.dataloader.batch_size,
+        shuffle=False,
+        num_workers=config.dataloader.num_workers,
+        pin_memory=config.dataloader.pin_memory,
+    )
 
-
-
+    return train_loader, val_loader
