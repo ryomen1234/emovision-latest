@@ -37,7 +37,7 @@ class DataValidationConfig(BaseModel):
 class ModelConfig(BaseModel):
     name: str
     pretrained: bool = True
-
+    num_classes: int
 
 class TransferLearningConfig(BaseModel):
     strategy: Literal["head", "partial", "full"]
@@ -46,24 +46,9 @@ class TransferLearningConfig(BaseModel):
 class OptimizerConfig(BaseModel):
     name: Literal["Adam", "AdamW", "SGD"]
 
-    lr: dict[
-        Literal["head", "partial", "full"],
-        float,
-    ]
+    lr: dict[Literal["head","partial","full"],float]
 
     weight_decay: float = Field(ge=0)
-
-
-class SchedulerConfig(BaseModel):
-    name: Literal[
-        "None",
-        "StepLR",
-        "CosineAnnealingLR",
-        "ReduceLROnPlateau",
-    ]
-
-    T_max: int | None = None
-    eta_min: float | None = None
 
 
 class LossConfig(BaseModel):
@@ -96,7 +81,5 @@ class Config(BaseModel):
     training: TrainingConfig
 
     optimizer: OptimizerConfig
-
-    scheduler: SchedulerConfig
 
     loss: LossConfig

@@ -5,7 +5,7 @@ import timm
 
 from src.model.prepare_model import prepare_model
 
-def get_model(config):
+def get_model_factory(config):
     """
     This function return the resnet18 model.
     """
@@ -16,7 +16,7 @@ def get_model(config):
 
     DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
-    strategy = config.transfer_learning.partial
+    strategy = config.transfer_learning.strategy
 
     model = timm.create_model(
         model_name,
