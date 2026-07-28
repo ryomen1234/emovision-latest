@@ -1,4 +1,4 @@
-from src.dataset.dataset import get_dataloader
+from src.data.dataset import get_dataloader
 from utils.load_config import load_config
 
 

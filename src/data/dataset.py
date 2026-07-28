@@ -1,7 +1,7 @@
 from torchvision.datasets import ImageFolder
 from torch.utils.data import DataLoader
 
-from src.transform.transform import get_transform
+from src.data.transform import get_transform
 
 
 def get_dataloader(config):

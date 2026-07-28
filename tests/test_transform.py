@@ -2,7 +2,7 @@ import torch
 from PIL import Image 
 from pathlib import Path
 
-from src.transform.transform import get_transform
+from src.data.transform import get_transform
 
 img_path = Path("data/raw/test/angry/im0.png")
 
