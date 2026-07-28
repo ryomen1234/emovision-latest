@@ -15,12 +15,7 @@ def data_pipeline(config):
     # get dataloader
     train_loader, test_loader = get_dataloader(config=config)
 
-    output_path = Path("artifacts/data_validation.json")
-
-    with open(output_path, "w") as f:
-        json.dump(results, f, indent=4)
-
-    return train_loader, test_loader
+    return train_loader, test_loader, results
 
 
     

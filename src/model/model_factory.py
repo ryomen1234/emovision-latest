@@ -5,7 +5,7 @@ import timm
 
 from src.model.prepare_model import prepare_model
 
-def get_model_factory(config):
+def get_model(config):
     """
     This function return the resnet18 model.
     """
@@ -30,4 +30,4 @@ def get_model_factory(config):
     )
 
 
-    return model.to(DEVICE)
+    return model
