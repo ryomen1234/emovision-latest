@@ -314,6 +314,57 @@ F1-Score offers a more balanced assessment by considering both precision and rec
 
 The combination of these metrics ensures that the selected model performs well not only in overall accuracy but also in consistently recognizing all emotion classes.
 
+Key Learnings
+
+Developing EmoVision provided practical experience in designing, training, and evaluating deep learning models for computer vision. The project strengthened my understanding of both machine learning engineering and software engineering best practices.
+
+Designed a modular machine learning pipeline with separate components for data validation, preprocessing, training, evaluation, and inference.
+Benchmarked multiple pretrained architectures and selected the best-performing model through a consistent evaluation process.
+Applied transfer learning and fine-tuning to adapt ImageNet-pretrained models for facial emotion recognition.
+Implemented unit testing using Python to validate individual functions and pipeline components, improving code reliability and maintainability.
+Leveraged PyTorch's torchvision.datasets.ImageFolder for efficient image loading and dataset management.
+Worked with multiple computer vision architectures, including both Convolutional Neural Networks (CNNs) and Vision Transformers (ViTs), gaining practical insight into their strengths and trade-offs.
+Implemented configuration management using YAML and validated configuration files with Pydantic for safer and more maintainable code.
+Built reproducible training workflows with standardized preprocessing, model evaluation, and performance visualization.
+
+Challenges Faced
+
+Developing EmoVision involved several technical and practical challenges that required careful decision-making throughout the project.
+
+Understanding Pretrained Architectures
+
+Deeply understanding the internal architecture and training strategies of various pretrained models (such as ResNet, ConvNeXt, EfficientNet, Vision Transformer, and Swin Transformer) was one of the biggest learning challenges. Selecting appropriate models, applying transfer learning correctly, and fine-tuning them effectively required studying each architecture's design and best practices.
+
+Hardware Constraints
+
+Training modern deep learning models is computationally intensive. Fine-tuning multiple pretrained architectures on a dataset containing over 28,000 training images required significant computational resources. Due to limited hardware (a student laptop), training time and experimentation were constrained, making it necessary to balance model complexity with practical training time.
+
+Model Performance
+
+Although ConvNeXt-Tiny achieved the best performance among the benchmarked models, there is still room for improvement. Certain emotions with similar facial expressions—such as Sad, Fearful, and Neutral—remain difficult to distinguish, which affects the overall accuracy and F1-score.
+
+Experimentation Trade-offs
+
+Because of limited computational resources, extensive experimentation with techniques such as hyperparameter optimization, larger batch sizes, longer training schedules, and more aggressive data augmentation was not feasible. These techniques could potentially improve model performance and are planned for future work.
+
+Future Improvements
+
+Several enhancements can further improve the accuracy, scalability, and maintainability of EmoVision:
+
+Benchmark more advanced vision models such as larger ConvNeXt variants, EfficientNetV2, DeiT, or newer Vision Transformer architectures.
+Enhance the training pipeline with model checkpointing, early stopping, and learning rate scheduling for more efficient and reliable training.
+Perform more extensive training using high-performance hardware, enabling longer training schedules, larger batch sizes, and full fine-tuning of all model layers.
+Integrate Weights & Biases (W&B) for experiment tracking, visualization, and comparison of training runs.
+Use Optuna for automated hyperparameter optimization to identify the best training configurations.
+Improve image representation techniques through advanced data augmentation and preprocessing strategies to better distinguish visually similar emotions.
+Expand the dataset with more diverse facial expressions and additional samples to improve model generalization.
+Deploy the model as a web API using FastAPI to enable integration with external applications.
+Support real-time emotion recognition from webcam or video streams for interactive applications.
+Optimize the model for deployment using techniques such as quantization or pruning to reduce inference latency and memory usage.
+
+
+
+
 
 
 
