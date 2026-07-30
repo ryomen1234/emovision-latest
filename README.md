@@ -1,198 +1,301 @@
-Project Name
-EmoVision
-Tagline
+# EmoVision 😃
 
-A deep learning-based facial emotion recognition system for classifying human emotions from facial images.
+<p align="center">
+  <img src="docs/assets/banner.png" width="800">
+</p>
 
-Description
+<p align="center">
+  <strong>A Deep Learning-Based Facial Emotion Recognition System using Transfer Learning</strong>
+</p>
 
-EmoVision is a computer vision project that automatically recognizes human emotions from facial images using deep learning. The system classifies an input face into one of seven emotion categories: Angry, Disgusted, Fearful, Happy, Neutral, Sad, and Surprised.
+<p align="center">
+  Classify facial expressions into seven human emotions using state-of-the-art pretrained computer vision models.
+</p>
 
-The project is built with a modular machine learning pipeline that supports data preprocessing, model training, evaluation, and inference. After benchmarking multiple pretrained architectures through transfer learning, ConvNeXt-Tiny achieved the best performance and was selected as the final model for emotion classification.
+<p align="center">
 
-Emotion Classes
-Angry
-Disgusted
-Fearful
-Happy
-Neutral
-Sad
-Surprised
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red.svg)
+![TorchVision](https://img.shields.io/badge/TorchVision-Latest-orange.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-Problem Statement
+</p>
 
-Understanding human emotions is an important aspect of human-computer interaction. Most computer systems respond only to explicit user input and cannot naturally interpret a person's emotional state. Facial emotion recognition helps bridge this gap by enabling machines to recognize emotions from facial expressions and respond in a more context-aware and personalized manner.
+---
 
-EmoVision aims to solve this problem by accurately classifying facial images into one of seven human emotions using deep learning. By providing reliable emotion recognition, the project can serve as a reusable component in a wide range of intelligent applications.
+# 📖 Overview
 
-Applications
+**EmoVision** is a deep learning project for **Facial Emotion Recognition (FER)** that classifies human facial expressions into seven emotional categories:
 
-EmoVision can be integrated into various real-world systems, including:
+- 😠 Angry
+- 🤢 Disgusted
+- 😨 Fearful
+- 😄 Happy
+- 😐 Neutral
+- 😢 Sad
+- 😲 Surprised
 
-Conversational AI and Chatbots to better understand users' emotions and generate more empathetic responses.
-Healthcare to assist in monitoring patients' emotional well-being, particularly in mental health and psychological support applications.
-Human-Computer Interaction (HCI) where systems adapt their behavior based on a user's emotional state.
-Gaming to create more immersive and adaptive gameplay by responding to players' emotional feedback.
-Education to help intelligent tutoring systems identify student engagement or frustration.
-Customer Experience Analytics to understand user satisfaction during product testing or support interactions.
-Why Emotion Recognition Matters
+The project follows a **modular machine learning pipeline**, covering every stage of a real-world computer vision workflow—from **data validation** and **preprocessing** to **transfer learning**, **fine-tuning**, **evaluation**, and **inference**.
 
-Emotion recognition enables machines to better understand human behavior, allowing AI systems to deliver more personalized, adaptive, and context-aware interactions. Incorporating emotional awareness into intelligent systems can improve communication, user experience, and decision-making across many domains.
+Multiple pretrained architectures were benchmarked under the same training configuration to identify the most suitable model for facial emotion recognition. **ConvNeXt-Tiny** achieved the best overall performance and was selected as the final production model.
 
-Motivation
+---
 
-The primary goal of building EmoVision was to gain hands-on experience in Deep Learning, Computer Vision, and Transfer Learning by developing an end-to-end image classification system. The project also provided practical experience in designing modular machine learning pipelines, benchmarking multiple pretrained architectures, and selecting the most effective model for the task.
+# 📑 Table of Contents
 
-Features
+- [📖 Overview](#-overview)
+- [🎯 Problem Statement](#-problem-statement)
+- [✨ Features](#-features)
+- [🚀 Model Inference Demo](#-model-inference-demo)
+- [🌍 Real-World Applications](#-real-world-applications)
+- [🏗️ Project Architecture](#️-project-architecture)
+- [⚙️ Technology Stack](#️-technology-stack)
+- [📂 Dataset](#-dataset)
+  - [Dataset Statistics](#dataset-statistics)
+  - [Emotion Classes](#emotion-classes)
+  - [Dataset Directory Structure](#dataset-directory-structure)
+  - [Why This Dataset?](#why-this-dataset)
+- [🔍 Data Validation](#-data-validation)
+- [🖼️ Data Preprocessing](#️-data-preprocessing)
+- [🤖 Models Benchmarked](#-models-benchmarked)
+- [📏 Evaluation Metrics](#-evaluation-metrics)
+- [📊 Benchmark Results](#-benchmark-results)
+- [🏆 Final Model Selection](#-final-model-selection)
+- [📈 Training Results](#-training-results)
+  - [Training & Validation Loss](#training--validation-loss)
+  - [Training & Validation Accuracy](#training--validation-accuracy)
+  - [Confusion Matrix](#confusion-matrix)
+  - [Classification Report](#classification-report)
+- [🚀 Inference Results](#-inference-results)
+- [💻 Installation](#-installation)
+- [▶️ Usage](#️-usage)
+- [⚙️ Configuration](#️-configuration)
+- [📁 Project Structure](#-project-structure)
+- [💡 Key Learnings](#-key-learnings)
+- [⚠️ Challenges Faced](#️-challenges-faced)
+- [🚀 Future Improvements](#-future-improvements)
+- [🤝 Contributing](#-contributing)
+- [📜 License](#-license)
+- [🙏 Acknowledgements](#-acknowledgements)
 
-EmoVision is designed as a modular and reproducible deep learning project, incorporating industry-standard practices for training, evaluating, and managing computer vision models.
+# 🎯 Problem Statement
 
-Core Features
-Modular Training Pipeline
-Organized into reusable components for data processing, training, evaluation, and inference, making the project easy to maintain and extend.
-Python Custom Testing
-Uses python custom script to test method, pipelines.
-Data Validation
-Performs dataset integrity checks before training to ensure the expected directory structure, classes, and image files are present.
-Configuration Management
-Uses YAML configuration files to centralize dataset paths, model settings, hyperparameters, and training options without modifying source code.
-Configuration Validation with Pydantic
-Validates configuration files using Pydantic to ensure correct data types, required fields, and valid parameter values before execution.
-Transfer Learning
-Leverages pretrained computer vision models to accelerate training and improve classification performance.
-Model Fine-Tuning
-Supports fine-tuning pretrained models to adapt them specifically for facial emotion recognition.
-Model Benchmarking
-Evaluates multiple pretrained architectures under a consistent training pipeline to identify the best-performing model.
-Inference Pipeline
-Provides a dedicated inference script for predicting emotions from unseen facial images using the trained model.
-Training Visualization
-Automatically records and visualizes training and validation metrics such as loss and accuracy for performance analysis.
-Validation Reports
-Generates data validation results before training, helping detect dataset issues early in the pipeline.
+Traditional computer systems rely solely on explicit user input and are unable to naturally interpret a person's emotional state.
 
-Tech Stack
-Language
-Python – Primary programming language used for developing the complete machine learning pipeline.
-Deep Learning & Data Processing
-PyTorch – Deep learning framework for transfer learning, fine-tuning, model training, and inference.
-NumPy – Numerical computing and tensor manipulation.
-Pandas – Dataset loading, preprocessing, and analysis.
-Computer Vision
-TorchVision – Pretrained models, image transformations, and dataset utilities.
-Configuration & Validation
-YAML – External configuration management for datasets, hyperparameters, and training settings.
-Pydantic – Type-safe validation of configuration files and project settings.
-Data Visualization
-Matplotlib – Training history and performance visualization.
-Version Control
-Git – Source code version control.
-GitHub – Repository hosting, collaboration, and project management.
+Facial Emotion Recognition (FER) bridges this gap by enabling machines to recognize emotions directly from facial expressions, making AI systems more context-aware, adaptive, and capable of delivering personalized interactions.
 
-Technology Summary
+The objective of **EmoVision** is to accurately classify facial images into seven human emotions using transfer learning and modern deep learning techniques.
 
-| Category            | Technologies         |
-| ------------------- | -------------------- |
-| **Language**        | Python               |
-| **Deep Learning**   | PyTorch, TorchVision |
-| **Data Processing** | Pandas, NumPy        |
-| **Configuration**   | YAML, Pydantic       |
-| **Visualization**   | Matplotlib           |
-| **Version Control** | Git, GitHub          |
-| **Framework**       | None                 |
-| **Cloud**           | None                 |
-| **Database**        | None                 |
+---
 
-Project Architecture
-Machine Learning Pipeline
+# ✨ Features
 
+## Machine Learning Pipeline
+
+- Modular project architecture
+- Transfer Learning
+- Fine-Tuning
+- Multiple Model Benchmarking
+- Automated Evaluation
+- Inference Pipeline
+
+---
+
+## Data Processing
+
+- Dataset validation before training
+- Image preprocessing using TorchVision
+- Automatic image normalization
+- Data augmentation
+- Efficient DataLoader generation
+
+---
+
+## Software Engineering
+
+- YAML-based configuration management
+- Configuration validation using **Pydantic**
+- Reusable project structure
+- Custom testing scripts
+- Clean and maintainable codebase
+
+---
+
+## Visualization
+
+- Training & validation loss curves
+- Accuracy visualization
+- Benchmark comparison
+- Performance reports
+- Inference visualization
+
+---
+
+# 🚀 Model Inference Demo
+
+The trained **ConvNeXt-Tiny** model predicts the emotion of unseen facial images while reporting:
+
+- Ground Truth label
+- Predicted emotion
+- Confidence score
+- Inference latency
+
+<p align="center">
+  <img src="docs/assets/inference_demo.png" width="600">
+</p>
+
+<p align="center">
+<i>Example predictions generated using the final ConvNeXt-Tiny model.</i>
+</p>
+
+### Key Observations
+
+- Most predictions achieve confidence scores above **90%**.
+- Average inference latency is approximately **20 ms per image** (excluding the initial warm-up inference).
+- Misclassifications primarily occur between visually similar emotions such as **Sad**, **Fearful**, and **Neutral**.
+
+---
+
+# 🌍 Real-World Applications
+
+EmoVision can be integrated into various intelligent systems, including:
+
+- 🤖 Conversational AI & Chatbots
+- 🏥 Mental Health Monitoring
+- 💻 Human-Computer Interaction (HCI)
+- 🎮 Adaptive Gaming
+- 🎓 Intelligent Tutoring Systems
+- 📊 Customer Experience Analytics
+- 🎥 Video Emotion Analysis
+- 📱 Smart Mobile Applications
+
+---
+
+# 🏗️ Project Architecture
+
+The project follows a modular deep learning workflow.
+
+```
 Raw Dataset
-     │
-     ▼
+      │
+      ▼
 Data Validation
-     │
-     ▼
-Image Dataset (Custom ImageFolder)
-     │
-     ▼
+      │
+      ▼
+Image Dataset
+      │
+      ▼
 Image Transformations
-     │
-     ▼
+      │
+      ▼
 DataLoader
-     │
-     ▼
-Transfer Learning & Fine-Tuning
-     │
-     ▼
+      │
+      ▼
+Transfer Learning
+      │
+      ▼
+Fine-Tuning
+      │
+      ▼
 Model Evaluation
-     │
-     ▼
+      │
+      ▼
 Inference
+```
 
-Pipeline Overview
+---
 
-The project follows a modular pipeline where each stage is implemented independently to improve maintainability and reusability.
+## Pipeline Overview
 
-Raw Dataset – Loads the facial emotion image dataset.
-Data Validation – Verifies dataset integrity, class labels, and directory structure before training.
-Custom Dataset – Uses a customized torchvision.datasets.ImageFolder implementation for efficient image loading.
-Image Transformations – Applies preprocessing and augmentation required by pretrained models.
-DataLoader – Creates efficient mini-batches for training and validation.
-Transfer Learning & Fine-Tuning – Trains multiple pretrained architectures and fine-tunes them for emotion recognition.
-Model Evaluation – Evaluates model performance using validation metrics and selects the best-performing model.
-Inference – Performs emotion prediction on unseen facial images using the trained model.
+### 1. Data Validation
 
-Project Structure
+- Verify dataset integrity
+- Validate class names
+- Detect corrupted files
+- Check directory structure
 
-EmoVision/
-│
-├── artifacts/          # Generated outputs, trained models, plots, and reports
-├── config/             # YAML configuration files
-├── data/               # Dataset
-├── entity/             # Pydantic configuration schemas
-├── notebooks/          # Experimentation and model benchmarking notebooks
-├── src/                # Core source code
-│   ├── data/
-│   ├── training/
-│   ├── engine/
-│   ├── model/
-│   └── pipeline/
-├── tests/              # Unit tests
-├── utils/              # Utility functions          # Entry point for the pipeline
-├── requirements.txt    # Project dependencies
-└── README.md
+### 2. Data Pipeline
 
-Modular Design
+- Image loading
+- Data augmentation
+- Image normalization
+- Batch generation
 
-The project follows a modular architecture where each component has a single responsibility:
+### 3. Training Pipeline
 
-Configuration → Stores all configurable parameters.
-Validation → Ensures dataset and configuration correctness.
-Data Pipeline → Handles dataset preparation and DataLoader creation.
-Training Pipeline → Performs transfer learning and fine-tuning.
-Evaluation Pipeline → Compares model performance and selects the best model.
-Inference Pipeline → Predicts emotions for unseen images.
+- Transfer Learning
+- Fine-Tuning
+- Loss computation
+- Optimization
 
-Dataset
+### 4. Evaluation Pipeline
 
-The project uses the Emotion Detection (FER) dataset, which contains facial images labeled with one of seven human emotions. It is designed for image classification tasks in facial emotion recognition and is commonly used to benchmark deep learning models.
+- Accuracy
+- F1-score
+- Model comparison
+- Best model selection
 
-Dataset Information
+### 5. Inference Pipeline
 
-| Attribute             | Details                          |
-| --------------------- | -------------------------------- |
-| **Dataset Name**      | Emotion Detection (FER)          |
-| **Source**            | Kaggle                           |
-| **Total Images**      | 35,887                           |
-| **Training Images**   | 28,709                           |
-| **Test Images**       | 7,178                            |
-| **Task**              | Multi-class Image Classification |
-| **Input**             | Facial Images                    |
-| **Number of Classes** | 7                                |
+- Image preprocessing
+- Emotion prediction
+- Confidence estimation
+- Inference timing
 
+---
 
-Dataset Structure
+# ⚙️ Technology Stack
 
+| Category | Technologies |
+|------------|--------------|
+| Language | Python |
+| Deep Learning | PyTorch |
+| Vision Library | TorchVision |
+| Data Processing | NumPy, Pandas |
+| Configuration | YAML |
+| Validation | Pydantic |
+| Visualization | Matplotlib |
+| Version Control | Git & GitHub |
+
+---
+
+# 📂 Dataset
+
+The project uses the **Emotion Detection (FER)** dataset available on Kaggle.
+
+The dataset contains grayscale facial images belonging to **seven emotion classes** and is widely used as a benchmark dataset for facial emotion recognition.
+
+---
+
+## Dataset Statistics
+
+| Attribute | Value |
+|------------|--------|
+| Dataset | Emotion Detection (FER) |
+| Source | Kaggle |
+| Task | Multi-Class Image Classification |
+| Classes | 7 |
+| Training Images | 28,709 |
+| Test Images | 7,178 |
+| Total Images | 35,887 |
+
+---
+
+## Emotion Classes
+
+- Angry
+- Disgusted
+- Fearful
+- Happy
+- Neutral
+- Sad
+- Surprised
+
+---
+
+## Dataset Directory Structure
+
+```text
 train/
 ├── angry/
 ├── disgusted/
@@ -210,42 +313,76 @@ test/
 ├── neutral/
 ├── sad/
 └── surprised/
+```
 
-Dataset Source
+---
 
-Kaggle: https://www.kaggle.com/datasets/ananthu017/emotion-detection-fer
+## Why This Dataset?
 
-Why This Dataset?
+The FER dataset is one of the most widely used benchmarks for facial emotion recognition research. It provides a diverse collection of facial expressions across seven emotion categories, making it well suited for evaluating transfer learning approaches and comparing different pretrained architectures under a consistent training pipeline.
 
-The Emotion Detection (FER) dataset was selected because it is a well-established benchmark for facial emotion recognition. It contains a diverse collection of facial expressions across seven emotion categories, making it suitable for evaluating transfer learning techniques and comparing different pretrained computer vision architectures under a consistent training pipeline.
+# 🔍 Data Validation
 
+Before training begins, the dataset undergoes an automated validation process to ensure its integrity and compatibility with the training pipeline. Performing these checks early helps prevent training failures caused by missing classes, corrupted files, or an incorrect directory structure.
 
-Data Preprocessing
+### Validation Checks
 
-Before training, the dataset undergoes a series of preprocessing steps to ensure data consistency and improve model performance.
+- ✅ Verify the expected dataset directory structure
+- ✅ Confirm the presence of all seven emotion classes
+- ✅ Detect corrupted or unreadable image files
+- ✅ Ensure training and test datasets are not empty
+- ✅ Generate a validation report before training
 
-Data Validation
+---
 
-The dataset is validated before training to ensure:
+## Dataset Distribution
 
-Expected directory structure is present.
-All seven emotion classes exist.
-Dataset is not empty or corrupted.
-Training can proceed with a valid dataset.
-Image Transformations
+The validation pipeline also generates class distribution statistics for both the training and test datasets.
 
-The following preprocessing and augmentation techniques are applied using TorchVision transforms:
+<p align="center">
+  <img src="docs/assets/class_distribution.png" width="600">
+</p>
 
-| Transformation             | Purpose                                                                                                                                                 |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Resize**                 | Resizes all images to the input size required by the pretrained model.                                                                                  |
-| **Random Horizontal Flip** | Randomly flips training images horizontally to increase data diversity and improve generalization.                                                      |
-| **ToTensor**               | Converts images into PyTorch tensors for efficient computation during training.                                                                         |
-| **Normalize**              | Normalizes pixel values using the ImageNet mean and standard deviation, ensuring compatibility with pretrained models and improving training stability. |
-                                      |
+<p align="center">
+<i>Distribution of emotion classes in the FER dataset.</i>
+</p>
 
-Preprocessing Pipeline
+---
 
+## Validation Summary
+
+| Validation Check | Status |
+|------------------|:------:|
+| Dataset Structure | ✅ Passed |
+| Required Classes | ✅ Passed |
+| Corrupted Images | ✅ None Found |
+| Training Dataset | ✅ Valid |
+| Test Dataset | ✅ Valid |
+
+---
+
+# 🖼️ Data Preprocessing
+
+Images are preprocessed before being fed into the neural network to ensure consistency across all benchmarked models.
+
+The preprocessing pipeline is designed to improve model generalization while maintaining compatibility with ImageNet-pretrained architectures.
+
+---
+
+## Image Transformations
+
+| Transformation | Purpose |
+|---------------|---------|
+| Resize | Resizes every image to the input size required by the pretrained model. |
+| Random Horizontal Flip | Increases data diversity and reduces overfitting. |
+| ToTensor | Converts images into PyTorch tensors. |
+| Normalize | Normalizes images using ImageNet mean and standard deviation. |
+
+---
+
+## Preprocessing Pipeline
+
+```text
 Raw Image
     │
     ▼
@@ -262,112 +399,494 @@ Normalize
     │
     ▼
 Ready for Training
+```
 
+---
 
-Models Used
+# 🤖 Models Benchmarked
 
-To identify the most suitable architecture for facial emotion recognition, multiple pretrained convolutional neural network (CNN) and Vision Transformer (ViT) models were benchmarked under the same training pipeline. Each model was trained using transfer learning and subsequently fine-tuned for the emotion classification task.
+To identify the most suitable architecture for facial emotion recognition, multiple pretrained models were evaluated using the same dataset, preprocessing pipeline, optimizer, loss function, and evaluation methodology.
 
-Benchmarked Models
+This ensured that every model was compared under identical experimental conditions.
 
-| Model                      | Architecture Type               | Description                                                                                                       |
-| -------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **ResNet-18**              | CNN                             | A lightweight residual network that serves as a strong baseline for image classification tasks.                   |
-| **MobileNetV3-Small**      | CNN                             | Optimized for speed and efficiency, making it suitable for deployment on resource-constrained devices.            |
-| **EfficientNet-B0**        | CNN                             | Balances model accuracy and computational efficiency using compound scaling.                                      |
-| **ConvNeXt-Tiny**          | CNN                             | A modern convolutional architecture inspired by Vision Transformers, offering excellent accuracy and scalability. |
-| **ViT-Tiny (Patch16-224)** | Vision Transformer              | Applies transformer-based learning to image patches for global feature extraction.                                |
-| **Swin Transformer-Tiny**  | Hierarchical Vision Transformer | Uses shifted window attention to efficiently capture both local and global image features.                        |
+---
 
-Training Strategy
+## Benchmarked Models
 
-Each architecture was trained using the same workflow to ensure a fair comparison:
+| Model | Architecture | Description |
+|--------|--------------|-------------|
+| ResNet-18 | CNN | Lightweight residual network serving as a strong baseline. |
+| MobileNetV3-Small | CNN | Optimized for speed and deployment on resource-constrained devices. |
+| EfficientNet-B0 | CNN | Efficient architecture balancing accuracy and computational cost. |
+| ConvNeXt-Tiny | Modern CNN | Modern convolutional architecture inspired by Vision Transformers. |
+| ViT-Tiny (Patch16-224) | Vision Transformer | Applies self-attention to image patches for global feature learning. |
+| Swin Transformer-Tiny | Hierarchical Vision Transformer | Uses shifted-window attention for efficient feature extraction. |
 
-Transfer learning using ImageNet pretrained weights.
-Fine-tuning on the facial emotion dataset.
-Identical data preprocessing and augmentation pipeline.
-Consistent training and evaluation methodology across all models.
+---
 
-Final Model Selection
+## Training Strategy
 
-After benchmarking all candidate architectures, ConvNeXt-Tiny achieved the best overall performance on the validation dataset and was selected as the final model for inference.
+Each model was trained under identical settings to ensure a fair comparison.
 
-Why ConvNeXt-Tiny?
-Achieved the highest validation performance among the evaluated models.
-Benefited from modern convolutional design while maintaining computational efficiency.
-Demonstrated strong generalization on unseen facial emotion images.
-Provided the best balance between accuracy and inference efficiency.
+- Transfer learning using ImageNet pretrained weights
+- Fine-tuning for facial emotion recognition
+- Identical preprocessing pipeline
+- Same optimizer and loss function
+- Consistent evaluation protocol
+- Same train/test split
 
-Evaluation Metrics
+---
 
-The performance of each pretrained model was evaluated using two widely used classification metrics:
+# 📏 Evaluation Metrics
 
-| Metric             | Description                                                                                                                          |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Accuracy Score** | Measures the percentage of correctly classified images across all emotion classes.                                                   |
-| **F1-Score**       | Computes the harmonic mean of precision and recall, providing a balanced evaluation, especially when class distributions are uneven. |
+Model performance was evaluated using two complementary classification metrics.
 
+| Metric | Description |
+|---------|-------------|
+| Accuracy | Measures the percentage of correctly classified images. |
+| F1-Score | Balances precision and recall, making it more informative for multi-class classification. |
 
-Why These Metrics?
-Accuracy provides an overall measure of model performance by calculating the proportion of correct predictions.
-F1-Score offers a more balanced assessment by considering both precision and recall, making it more informative when evaluating multi-class classification problems with potential class imbalance.
+Using both metrics ensures that the selected model performs well not only in overall accuracy but also across individual emotion classes.
 
-The combination of these metrics ensures that the selected model performs well not only in overall accuracy but also in consistently recognizing all emotion classes.
+---
 
-Key Learnings
+# 📊 Benchmark Results
 
-Developing EmoVision provided practical experience in designing, training, and evaluating deep learning models for computer vision. The project strengthened my understanding of both machine learning engineering and software engineering best practices.
+All benchmarked architectures were evaluated using the same training configuration.
 
-Designed a modular machine learning pipeline with separate components for data validation, preprocessing, training, evaluation, and inference.
-Benchmarked multiple pretrained architectures and selected the best-performing model through a consistent evaluation process.
-Applied transfer learning and fine-tuning to adapt ImageNet-pretrained models for facial emotion recognition.
-Implemented unit testing using Python to validate individual functions and pipeline components, improving code reliability and maintainability.
-Leveraged PyTorch's torchvision.datasets.ImageFolder for efficient image loading and dataset management.
-Worked with multiple computer vision architectures, including both Convolutional Neural Networks (CNNs) and Vision Transformers (ViTs), gaining practical insight into their strengths and trade-offs.
-Implemented configuration management using YAML and validated configuration files with Pydantic for safer and more maintainable code.
-Built reproducible training workflows with standardized preprocessing, model evaluation, and performance visualization.
+## Model Comparison
 
-Challenges Faced
+| Model | Accuracy | F1 Score | Training Time (s) |
+|--------|---------:|---------:|------------------:|
+| ResNet-18 | xx.xx | xx.xx | xxxx |
+| MobileNetV3-Small | xx.xx | xx.xx | xxxx |
+| EfficientNet-B0 | xx.xx | xx.xx | xxxx |
+| ViT-Tiny | xx.xx | xx.xx | xxxx |
+| Swin Transformer-Tiny | xx.xx | xx.xx | xxxx |
+| **ConvNeXt-Tiny** | **66.80** | **65.62** | **7637.84** |
 
-Developing EmoVision involved several technical and practical challenges that required careful decision-making throughout the project.
+> Replace the placeholder values with the benchmark results exported from `benchmark_v02.csv`.
 
-Understanding Pretrained Architectures
+---
 
-Deeply understanding the internal architecture and training strategies of various pretrained models (such as ResNet, ConvNeXt, EfficientNet, Vision Transformer, and Swin Transformer) was one of the biggest learning challenges. Selecting appropriate models, applying transfer learning correctly, and fine-tuning them effectively required studying each architecture's design and best practices.
+## Accuracy Comparison
 
-Hardware Constraints
+<p align="center">
+  <img src="docs/assets/benchmark_accuracy.png" width="600">
+</p>
 
-Training modern deep learning models is computationally intensive. Fine-tuning multiple pretrained architectures on a dataset containing over 28,000 training images required significant computational resources. Due to limited hardware (a student laptop), training time and experimentation were constrained, making it necessary to balance model complexity with practical training time.
+<p align="center">
+<i>Accuracy comparison of all benchmarked architectures.</i>
+</p>
 
-Model Performance
+---
 
-Although ConvNeXt-Tiny achieved the best performance among the benchmarked models, there is still room for improvement. Certain emotions with similar facial expressions—such as Sad, Fearful, and Neutral—remain difficult to distinguish, which affects the overall accuracy and F1-score.
+## F1-Score Comparison
 
-Experimentation Trade-offs
+<p align="center">
+  <img src="docs/assets/benchmark_f1.png" width="600">
+</p>
 
-Because of limited computational resources, extensive experimentation with techniques such as hyperparameter optimization, larger batch sizes, longer training schedules, and more aggressive data augmentation was not feasible. These techniques could potentially improve model performance and are planned for future work.
+<p align="center">
+<i>Macro F1-score comparison across all evaluated models.</i>
+</p>
 
-Future Improvements
+---
 
-Several enhancements can further improve the accuracy, scalability, and maintainability of EmoVision:
+## Training Time Comparison
 
-Benchmark more advanced vision models such as larger ConvNeXt variants, EfficientNetV2, DeiT, or newer Vision Transformer architectures.
-Enhance the training pipeline with model checkpointing, early stopping, and learning rate scheduling for more efficient and reliable training.
-Perform more extensive training using high-performance hardware, enabling longer training schedules, larger batch sizes, and full fine-tuning of all model layers.
-Integrate Weights & Biases (W&B) for experiment tracking, visualization, and comparison of training runs.
-Use Optuna for automated hyperparameter optimization to identify the best training configurations.
-Improve image representation techniques through advanced data augmentation and preprocessing strategies to better distinguish visually similar emotions.
-Expand the dataset with more diverse facial expressions and additional samples to improve model generalization.
-Deploy the model as a web API using FastAPI to enable integration with external applications.
-Support real-time emotion recognition from webcam or video streams for interactive applications.
-Optimize the model for deployment using techniques such as quantization or pruning to reduce inference latency and memory usage.
+<p align="center">
+  <img src="docs/assets/benchmark_training_time.png" width="600">
+</p>
 
+<p align="center">
+<i>Total training time for each pretrained architecture.</i>
+</p>
 
+---
 
+# 🏆 Final Model Selection
 
+After benchmarking all candidate architectures, **ConvNeXt-Tiny** achieved the highest overall performance and was selected as the final production model.
 
+Its modern convolutional design provided an excellent balance between classification accuracy, generalization capability, and computational efficiency.
 
+---
 
+## Final Training Configuration
 
+| Parameter | Value |
+|------------|-------|
+| Final Model | ConvNeXt-Tiny |
+| Loss Function | CrossEntropyLoss |
+| Optimizer | AdamW |
+| Epochs | 20 |
+| Accuracy | **66.80%** |
+| F1-Score | **65.62%** |
 
+---
 
+## Why ConvNeXt-Tiny?
+
+- 🥇 Highest validation accuracy among all benchmarked models
+- 🎯 Best macro F1-score
+- ⚡ Efficient inference with low latency
+- 📈 Strong generalization on unseen facial images
+- 🔄 Excellent balance between modern CNN performance and computational efficiency
+
+---
+
+## Benchmark Highlights
+
+- Six state-of-the-art pretrained architectures were benchmarked.
+- All experiments used the same preprocessing and training strategy.
+- ConvNeXt-Tiny consistently achieved the strongest overall performance.
+- The benchmarking process established a reproducible baseline for future experimentation with newer vision architectures.
+
+# 📈 Training Results
+
+The final **ConvNeXt-Tiny** model was trained using transfer learning and fine-tuning on the FER dataset. During training, loss and accuracy metrics were recorded to monitor convergence and detect overfitting.
+
+---
+
+## Training & Validation Loss
+
+<p align="center">
+  <img src="docs/assets/train_val_loss.png" width="600">
+</p>
+
+<p align="center">
+<i>Training and validation loss across epochs.</i>
+</p>
+
+### Observation
+
+- Training loss steadily decreased throughout training.
+- Validation loss followed a similar trend, indicating good generalization.
+- No significant signs of severe overfitting were observed.
+
+---
+
+## Training & Validation Accuracy
+
+<p align="center">
+  <img src="docs/assets/train_val_accuracy.png" width="600">
+</p>
+
+<p align="center">
+<i>Training and validation accuracy across epochs.</i>
+</p>
+
+### Observation
+
+- Accuracy improved consistently over successive epochs.
+- The validation curve closely followed the training curve, demonstrating stable learning.
+- The model converged smoothly without major fluctuations.
+
+---
+
+## Confusion Matrix
+
+The confusion matrix provides detailed insight into the model's predictions across all emotion classes.
+
+<p align="center">
+  <img src="docs/assets/confusion_matrix.png" width="600">
+</p>
+
+<p align="center">
+<i>Confusion matrix of the final ConvNeXt-Tiny model.</i>
+</p>
+
+### Key Findings
+
+- Happy and Surprised are recognized with high accuracy.
+- Angry is generally classified correctly but occasionally overlaps with Sad.
+- Fearful and Sad remain challenging due to similar facial expressions.
+- Neutral is sometimes confused with Sad because of subtle expression differences.
+
+---
+
+## Classification Report
+
+<p align="center">
+  <img src="docs/assets/classification_report.png" width="600">
+</p>
+
+<p align="center">
+<i>Per-class Precision, Recall, and F1-score.</i>
+</p>
+
+---
+
+# 🚀 Inference Results
+
+After training, the final model was evaluated on unseen facial images.
+
+Each prediction includes:
+
+- Ground Truth label
+- Predicted emotion
+- Confidence score
+- Inference latency
+
+<p align="center">
+  <img src="docs/assets/inference_demo.png" width="600">
+</p>
+
+<p align="center">
+<i>Predictions on unseen facial images using the trained ConvNeXt-Tiny model.</i>
+</p>
+
+---
+
+## Sample Observations
+
+| Observation | Description |
+|------------|-------------|
+| ✅ Correct Predictions | Most samples were classified correctly with high confidence. |
+| ⚡ Fast Inference | Average prediction time was approximately 20 ms per image after model warm-up. |
+| 🎯 High Confidence | Correct predictions often exceeded 90% confidence. |
+| ⚠ Challenging Classes | Sad, Fearful, and Neutral occasionally overlap due to similar facial characteristics. |
+
+---
+
+# 💻 Installation
+
+Clone the repository.
+
+```bash
+git clone https://github.com/your-username/EmoVision.git
+```
+
+Move into the project directory.
+
+```bash
+cd EmoVision
+```
+
+Create a virtual environment.
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment.
+
+### Windows
+
+```bash
+.venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies.
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# ▶️ Usage
+
+## Train the model
+
+```bash
+python main.py
+```
+
+---
+
+## Run inference
+
+```bash
+python inference.py
+```
+
+---
+
+## Run tests
+
+```bash
+pytest
+```
+
+---
+
+# ⚙️ Configuration
+
+Project configuration is managed through YAML files.
+
+```text
+config/
+│
+├── config.yaml
+├── model.yaml
+├── train.yaml
+└── paths.yaml
+```
+
+This allows you to modify:
+
+- Dataset paths
+- Hyperparameters
+- Model architecture
+- Batch size
+- Epochs
+- Learning rate
+- Optimizer
+- Training options
+
+without changing the source code.
+
+---
+
+# 📁 Project Structure
+
+```text
+EmoVision/
+│
+├── artifacts/
+│   ├── models/
+│   ├── plots/
+│   ├── reports/
+│   └── benchmark/
+│
+├── config/
+│
+├── data/
+│
+├── docs/
+│   └── assets/
+│
+├── notebooks/
+│
+├── src/
+│   ├── data/
+│   ├── engine/
+│   ├── model/
+│   ├── pipeline/
+│   └── utils/
+│
+├── tests/
+│
+├── requirements.txt
+├── main.py
+└── README.md
+```
+
+---
+
+# 💡 Key Learnings
+
+Developing EmoVision provided valuable experience in both deep learning and machine learning engineering.
+
+Key takeaways include:
+
+- Designing modular ML pipelines
+- Building reproducible training workflows
+- Applying transfer learning and fine-tuning
+- Benchmarking multiple pretrained architectures
+- Image preprocessing with TorchVision
+- Configuration management using YAML
+- Configuration validation using Pydantic
+- Writing reusable and maintainable Python code
+- Model evaluation using Accuracy and F1-score
+- Building inference pipelines for real-world deployment
+
+---
+
+# ⚠ Challenges Faced
+
+Developing EmoVision presented several practical and technical challenges.
+
+### Understanding Modern Architectures
+
+Learning the internal design and training strategies of modern CNNs and Vision Transformers required significant experimentation and research.
+
+---
+
+### Hardware Limitations
+
+Training six pretrained architectures on a dataset containing more than 28,000 images required substantial computational resources.
+
+Due to limited hardware availability, extensive experimentation and full fine-tuning of larger models were constrained.
+
+---
+
+### Emotion Similarity
+
+Certain emotions exhibit highly similar facial expressions.
+
+Examples include:
+
+- Sad ↔ Fearful
+- Sad ↔ Neutral
+- Angry ↔ Sad
+
+These similarities occasionally resulted in model confusion.
+
+---
+
+### Experimentation Constraints
+
+Limited computational resources restricted experiments involving:
+
+- Larger batch sizes
+- Longer training schedules
+- Extensive hyperparameter searches
+- More aggressive data augmentation
+
+---
+
+# 🚀 Future Improvements
+
+Potential enhancements include:
+
+- Integrate **Weights & Biases (W&B)** for experiment tracking.
+- Use **Optuna** for automated hyperparameter optimization.
+- Add **Early Stopping** to reduce overfitting.
+- Save the **best model checkpoint** automatically.
+- Implement **Learning Rate Scheduling**.
+- Benchmark larger ConvNeXt, EfficientNetV2, DeiT, and Vision Transformer models.
+- Train on more powerful GPU hardware.
+- Expand the dataset with more diverse facial expressions.
+- Deploy the model using **FastAPI**.
+- Build a web interface using **Streamlit** or **Gradio**.
+- Support real-time webcam emotion recognition.
+- Optimize the trained model through quantization or pruning for deployment on edge devices.
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+If you have ideas for improvements, new model architectures, or performance optimizations, feel free to:
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Open a Pull Request.
+
+---
+
+# 📜 License
+
+This project is licensed under the **MIT License**.
+
+See the `LICENSE` file for more information.
+
+---
+
+# 🙏 Acknowledgements
+
+- **PyTorch**
+- **TorchVision**
+- **Kaggle FER Dataset**
+- The open-source deep learning community for providing pretrained computer vision models and research resources.
