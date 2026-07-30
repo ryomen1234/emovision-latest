@@ -9,8 +9,8 @@ data/processed
 what_to_do.txt
 strong_point_of_projects.txt
 
-artifact/best_model.pt 
-artifact/train_history
+artifacts/best_model.pt 
+artifacts/train_history.json
 
 
 sample.py
