@@ -1,28 +1,5 @@
 # EmoVision 😃
 
-<p align="center">
-  <img src="docs/assets/banner.png" width="800">
-</p>
-
-<p align="center">
-  <strong>A Deep Learning-Based Facial Emotion Recognition System using Transfer Learning</strong>
-</p>
-
-<p align="center">
-  Classify facial expressions into seven human emotions using state-of-the-art pretrained computer vision models.
-</p>
-
-<p align="center">
-
-![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red.svg)
-![TorchVision](https://img.shields.io/badge/TorchVision-Latest-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-
-</p>
-
----
-
 # 📖 Overview
 
 **EmoVision** is a deep learning project for **Facial Emotion Recognition (FER)** that classifies human facial expressions into seven emotional categories:
@@ -141,7 +118,7 @@ The trained **ConvNeXt-Tiny** model predicts the emotion of unseen facial images
 - Inference latency
 
 <p align="center">
-  <img src="docs/assets/inference_demo.png" width="600">
+  <img src="artifacts/inference_demo.png" width="600">
 </p>
 
 <p align="center">
@@ -472,7 +449,7 @@ All benchmarked architectures were evaluated using the same training configurati
 ## Accuracy Comparison
 
 <p align="center">
-  <img src="docs/assets/benchmark_accuracy.png" width="600">
+  <img src="artifacts/benchmark_accuracy.png" width="600">
 </p>
 
 <p align="center">
