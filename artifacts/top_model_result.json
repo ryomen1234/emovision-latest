@@ -1,0 +1,11 @@
+[
+    {
+        "Model": "convnext_tiny",
+        "Loss_Function": "CrossEntropyLoss",
+        "Epochs": 20,
+        "Optimizer": "AdamW",
+        "Accuracy": 0.6680133741989412,
+        "F1": 0.656187384464428,
+        "Time(s)": 7637.841513156891
+    }
+]
