@@ -1,101 +1,167 @@
-Project Architecture
-Overview
+# Project Architecture
 
-The EmoVision project is designed as a modular deep learning pipeline where each stage has a single responsibility. Rather than implementing the entire workflow in a single training script, the project separates data validation, preprocessing, model training, evaluation, and inference into independent modules.
+## **Overview**
 
-This architecture improves code readability, maintainability, and extensibility while making it easier to benchmark different computer vision models under a common training pipeline.
+The **Project Architecture** organizes the EmoVision workflow into modular components, where each stage is responsible for a single task. This separation improves readability, maintainability, and extensibility while enabling multiple vision models to share the same training and evaluation pipeline.
 
-Pipeline Overview
+---
 
-                    Raw Dataset
-                         │
-                         ▼
-                Dataset Validation
-                         │
-                         ▼
-                 Image Preprocessing
-                         │
-                         ▼
-              PyTorch Dataset (ImageFolder)
-                         │
-                         ▼
-                    DataLoader
-                         │
-                         ▼
-           Transfer Learning & Fine-Tuning
-                         │
-                         ▼
-                 Model Evaluation
-                         │
-                         ▼
-                     Inference
+## **The Problem**
 
-Pipeline Components
-1. Dataset Validation
+Building an entire deep learning workflow inside a single training script creates several challenges:
 
-Before training begins, the dataset is validated to ensure that the expected directory structure and emotion classes are present. This step helps identify missing folders or invalid datasets before computationally expensive training starts.
+- Data preparation and model logic become tightly coupled.
+- Updating one stage can unintentionally affect others.
+- Reusing components across experiments is difficult.
+- Benchmarking multiple architectures requires duplicated code.
+- Testing and debugging become more complex as the project grows.
 
-Responsibilities
+A modular architecture is essential for developing a scalable and maintainable deep learning project.
 
-Validate dataset path
-Verify train/test folders
-Check all seven emotion classes
-Detect missing or empty directories
+---
 
-2. Image Preprocessing
+## **The Solution**
 
-Images are transformed into a format suitable for pretrained ImageNet models. Training images also undergo lightweight data augmentation to improve generalization.
+EmoVision adopts a **modular pipeline architecture** where each component has a single responsibility.
 
-Typical preprocessing includes:
+The workflow is divided into independent modules responsible for:
 
-Resize
-Random Horizontal Flip
-Tensor conversion
-ImageNet normalization
+- Dataset validation
+- Image preprocessing
+- Dataset and DataLoader creation
+- Model initialization
+- Transfer learning and fine-tuning
+- Model evaluation
+- Inference
 
-3. Dataset & DataLoader
+This separation allows components to evolve independently while maintaining a consistent end-to-end training pipeline.
 
-The project uses TorchVision's ImageFolder dataset to automatically map directory names to class labels.
+---
 
-DataLoader is responsible for:
+## **How It Works**
 
-Efficient mini-batch loading
-Data shuffling during training
-Parallel data loading
-Memory-efficient iteration
+### **1. End-to-End Pipeline**
 
-4. Model Training
+The complete workflow is shown below.
 
-The training stage initializes a pretrained vision model, replaces the classification head for the seven emotion classes, and fine-tunes the network using transfer learning.
+```mermaid
+flowchart TD
+    A[Raw Dataset]
+    B[Dataset Validation]
+    C[Image Preprocessing]
+    D[PyTorch Dataset (ImageFolder)]
+    E[DataLoader]
+    F[Transfer Learning & Fine-Tuning]
+    G[Model Evaluation]
+    H[Inference]
 
-This implementation allows multiple architectures to share the same training pipeline, making benchmarking straightforward.
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+```
 
-5. Model Evaluation
+Each stage performs a dedicated task before passing its output to the next component.
 
-Each trained model is evaluated using the same validation dataset and metrics.
+---
 
-The evaluation stage records:
+### **2. Dataset Validation**
 
-Accuracy
-F1-Score
-Training time
+The pipeline begins by validating the dataset before training starts.
 
-Using identical evaluation criteria ensures a fair comparison across all benchmarked models.
+**Responsibilities**
 
-6. Best Model Selection
+- Validate dataset path
+- Verify `train/` and `test/` directories
+- Ensure all seven emotion classes are present
+- Detect missing or empty folders
 
-After benchmarking, the model with the strongest validation performance is selected as the production model.
+Early validation prevents training failures caused by invalid datasets.
 
-Its metadata, checkpoints, and evaluation results are stored as project artifacts for later inference.
+---
 
-7. Inference
+### **3. Image Preprocessing**
 
-The inference pipeline loads the selected model and predicts the emotion of previously unseen facial images.
+Images are transformed into a format compatible with pretrained ImageNet models.
 
-This stage is independent of training, allowing the trained model to be deployed without retraining.
+The preprocessing pipeline includes:
 
-Project Structure
+- Resize
+- Random Horizontal Flip
+- Tensor conversion
+- ImageNet normalization
 
+Training and evaluation use consistent preprocessing to ensure fair benchmarking.
+
+---
+
+### **4. Dataset & DataLoader**
+
+The project uses TorchVision's **ImageFolder** dataset to automatically map folder names to class labels.
+
+The **DataLoader** is responsible for:
+
+- Mini-batch generation
+- Dataset shuffling
+- Parallel data loading
+- Efficient memory utilization
+
+This separation keeps data preparation independent from model training.
+
+---
+
+### **5. Model Training**
+
+The training module initializes a pretrained vision model and replaces its classification head with a seven-class output layer.
+
+Using a shared training pipeline allows multiple architectures to be benchmarked without changing the surrounding workflow.
+
+---
+
+### **6. Model Evaluation**
+
+Each trained model is evaluated using the same validation dataset and evaluation metrics.
+
+The recorded metrics include:
+
+- Accuracy
+- F1-Score
+- Training Time
+
+Using identical evaluation criteria ensures reliable comparisons between architectures.
+
+---
+
+### **7. Best Model Selection**
+
+After benchmarking, the highest-performing model is selected for production.
+
+The pipeline stores:
+
+- Trained model checkpoints
+- Evaluation metrics
+- Model metadata
+
+These artifacts are reused during inference without requiring retraining.
+
+---
+
+### **8. Inference**
+
+The inference module loads the selected production model and predicts emotions for previously unseen facial images.
+
+Because inference is separated from training, the deployed model can be used independently without executing the training pipeline again.
+
+---
+
+### **9. Project Structure**
+
+The source code is organized into focused modules.
+
+```text
 src/
 ├── data/          # Dataset loading and preprocessing
 ├── engine/        # Training and evaluation logic
@@ -103,15 +169,39 @@ src/
 ├── pipeline/      # End-to-end workflow
 ├── utils/         # Shared helper functions
 └── ...
+```
 
-Each module focuses on a single responsibility, making the codebase easier to understand, test, and extend.
+Each directory has a well-defined responsibility, making the project easier to navigate, maintain, and extend.
 
-Why This Architecture?
+---
 
-The project follows a modular architecture instead of a monolithic training script for several reasons:
+### **10. Design Principles**
 
-Maintainability – Individual components can be modified without affecting the rest of the pipeline.
-Reusability – The same preprocessing and training logic can be reused across different models.
-Scalability – New pretrained architectures can be benchmarked with minimal code changes.
-Experimentation – Configuration-driven design simplifies testing different training settings.
-Testing – Independent modules are easier to validate through unit tests.
+The architecture follows several key design principles:
+
+- **Modularity** – Each component has a single responsibility.
+- **Maintainability** – Changes to one module have minimal impact on others.
+- **Reusability** – Shared components can be reused across different experiments.
+- **Scalability** – New pretrained architectures can be integrated with minimal code changes.
+- **Configurability** – Training behavior can be adjusted without modifying core logic.
+- **Testability** – Independent modules simplify unit testing and debugging.
+
+---
+
+## **Use Cases**
+
+### **Benchmark Multiple Models**
+
+Reuse the same training pipeline to evaluate different CNN and Vision Transformer architectures under identical conditions.
+
+---
+
+### **Extend the Training Pipeline**
+
+Add new preprocessing steps, datasets, or pretrained models without modifying unrelated components.
+
+---
+
+### **Deploy for Inference**
+
+Load the best-performing model independently for prediction without rerunning the training pipeline.

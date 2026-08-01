@@ -1,115 +1,168 @@
-Fine-Tuning Pretrained Vision Models
-Overview
+# Fine-Tuning Pretrained Vision Models
 
-Training deep neural networks from scratch requires large datasets, significant computational resources, and long training times. Instead of learning visual features from random initialization, EmoVision leverages transfer learning by starting from models pretrained on the ImageNet dataset.
+## **Overview**
 
-These pretrained models already understand general visual patterns such as edges, textures, shapes, and object structures. Fine-tuning adapts this knowledge to the facial emotion recognition task, enabling faster convergence and better performance on a relatively smaller dataset.
+Training deep neural networks from scratch requires large datasets, significant computational resources, and long training times. Instead, EmoVision uses **transfer learning**, starting from ImageNet-pretrained models and fine-tuning them for facial emotion recognition.
 
-Why Transfer Learning?
+These pretrained models already capture general visual features such as edges, textures, and shapes. Fine-tuning adapts this knowledge to facial expressions, enabling faster convergence and better performance on a relatively smaller dataset.
 
-Training from scratch was not the primary objective of this project. Instead, the goal was to evaluate how modern pretrained computer vision models perform on a facial emotion recognition task.
+---
 
-Transfer learning provides several advantages:
+## **The Problem**
 
-Faster model convergence
-Reduced training time
-Better feature representations
-Higher accuracy with limited training data
-Ability to compare multiple architectures under the same training pipeline
+Training vision models from scratch presents several challenges:
 
-This approach allows experimentation with state-of-the-art models while keeping computational requirements manageable.
+- Large labeled datasets are required.
+- Training is computationally expensive.
+- Convergence takes significantly longer.
+- Models are more prone to overfitting on smaller datasets.
+- Comparing multiple architectures becomes time-consuming and resource-intensive.
 
-Training Workflow
+For a project focused on benchmarking modern architectures, training every model from scratch would be inefficient and impractical.
 
-Pretrained Model
-        │
-        ▼
-Load ImageNet Weights
-        │
-        ▼
-Replace Classification Head
-        │
-        ▼
-Train on FER Dataset
-        │
-        ▼
-Fine-Tune Model Parameters
-        │
-        ▼
-Evaluate Performance
-        │
-        ▼
-Save Best Model
+---
 
-Classification Head Replacement
+## **The Solution**
 
-Pretrained models are originally designed for ImageNet classification, which contains 1,000 output classes. Since EmoVision performs seven-class facial emotion recognition, the final classification layer is replaced with a new fully connected layer.
+EmoVision adopts a **transfer learning** approach by initializing every architecture with **ImageNet-pretrained weights**.
 
-This modification allows the network to predict the following emotion categories:
+Instead of learning visual representations from scratch, each model:
 
-Angry
-Disgusted
-Fearful
-Happy
-Neutral
-Sad
-Surprised
+- Starts with pretrained ImageNet features.
+- Replaces the original ImageNet classification head.
+- Fine-tunes the network on the FER dataset.
+- Evaluates performance using a standardized training pipeline.
 
-Only the task-specific output layer changes, while the pretrained feature extractor is reused.
+This approach significantly reduces training time while producing stronger feature representations and enabling fair comparisons across different architectures.
 
-Fine-Tuning Strategy
+---
 
-Each benchmarked architecture follows the same high-level training strategy:
+## **How It Works**
 
-Initialize the model with ImageNet pretrained weights.
-Replace the original classification head with a seven-class output layer.
-Train the model using the FER dataset.
-Evaluate performance on the validation dataset.
-Save the trained model and evaluation metrics.
+### **1. Initialize a Pretrained Model**
 
-Using a consistent training procedure ensures that differences in performance reflect the model architectures rather than changes in the training process.
+Each architecture is loaded with weights pretrained on the ImageNet dataset.
 
-Supported Architectures
+These pretrained weights already capture useful visual patterns, allowing the model to focus on learning facial emotions rather than basic image features.
 
-The training pipeline is model-agnostic and supports multiple pretrained vision architectures, including:
+---
 
-| Architecture      | Family                          |
-| ----------------- | ------------------------------- |
-| ResNet-18         | CNN                             |
-| MobileNetV3-Small | CNN                             |
-| EfficientNet-B0   | CNN                             |
-| ConvNeXt-Tiny     | Modern CNN                      |
-| ViT-Tiny          | Vision Transformer              |
-| Swin-Tiny         | Hierarchical Vision Transformer |
+### **2. Replace the Classification Head**
 
+ImageNet models are designed to classify **1,000 object categories**.
 
-Because the pipeline abstracts model initialization and training, new architectures can be added with minimal modifications.
+For facial emotion recognition, the final classification layer is replaced with a new **7-class output layer**.
 
-Benchmarking Under a Unified Pipeline
+The model predicts the following emotion classes:
 
-One objective of the project was to compare different vision architectures fairly. To achieve this, every model was trained using the same:
+- Angry
+- Disgusted
+- Fearful
+- Happy
+- Neutral
+- Sad
+- Surprised
 
-Dataset
-Image preprocessing pipeline
-Data augmentation strategy
-Optimizer configuration
-Number of epochs
-Evaluation metrics
+Only the classification head is replaced, while the pretrained feature extractor is retained.
 
-Standardizing the training process makes benchmark results more meaningful and easier to interpret.
+---
 
-Why Fine-Tuning Instead of Feature Extraction?
+### **3. Fine-Tune the Model**
 
-Rather than using pretrained models as fixed feature extractors, the project fine-tunes them on the facial emotion recognition dataset.
+Each architecture follows the same training workflow.
 
-Fine-tuning allows the network to adapt its learned representations to facial expressions, improving its ability to distinguish subtle differences between emotion classes such as Neutral, Sad, and Fearful.
+```mermaid
+flowchart TD
+    A[Load Pretrained Model]
+    B[Load ImageNet Weights]
+    C[Replace Classification Head]
+    D[Train on FER Dataset]
+    E[Fine-Tune Model Parameters]
+    F[Evaluate Performance]
+    G[Save Best Model]
 
-Benefits of This Approach
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
 
-The fine-tuning pipeline offers several advantages:
+This standardized workflow ensures that every architecture is trained under identical conditions.
 
-Reuses powerful pretrained visual features
-Reduces training time compared to training from scratch
-Supports benchmarking across diverse architectures
-Produces a reusable and extensible training workflow
-Simplifies experimentation with additional pretrained models
+---
+
+### **4. Apply a Unified Training Strategy**
+
+Every benchmarked model follows the same high-level procedure:
+
+1. Initialize with ImageNet pretrained weights.
+2. Replace the original classification head.
+3. Train using the FER dataset.
+4. Validate model performance.
+5. Save the best-performing model and evaluation metrics.
+
+Keeping the training strategy consistent ensures that benchmark differences reflect the model architecture rather than variations in the training process.
+
+---
+
+### **5. Supported Architectures**
+
+The training pipeline is model-agnostic and supports multiple pretrained architectures.
+
+| Architecture | Family |
+|--------------|--------|
+| ResNet-18 | CNN |
+| MobileNetV3-Small | CNN |
+| EfficientNet-B0 | CNN |
+| ConvNeXt-Tiny | Modern CNN |
+| ViT-Tiny | Vision Transformer |
+| Swin-Tiny | Hierarchical Vision Transformer |
+
+New architectures can be integrated with minimal modifications to the training pipeline.
+
+---
+
+### **6. Standardized Benchmarking**
+
+To ensure fair comparisons, every model is trained using the same experimental setup.
+
+The following components remain constant:
+
+- Dataset
+- Image preprocessing pipeline
+- Data augmentation strategy
+- Optimizer configuration
+- Number of training epochs
+- Evaluation metrics
+
+This unified pipeline produces reliable and reproducible benchmark results.
+
+---
+
+### **7. Why Fine-Tuning Instead of Feature Extraction?**
+
+Instead of freezing the pretrained backbone and training only the classifier, EmoVision fine-tunes the model parameters on the facial emotion dataset.
+
+Fine-tuning enables the network to adapt its learned visual representations, improving its ability to distinguish subtle facial expressions such as **Neutral**, **Sad**, and **Fearful**.
+
+---
+
+## **Use Cases**
+
+### **Train on Small Datasets**
+
+Leverage pretrained ImageNet features to achieve strong performance without requiring massive labeled datasets.
+
+---
+
+### **Benchmark Multiple Architectures**
+
+Evaluate CNNs and Vision Transformers under a unified training pipeline for fair and reproducible comparisons.
+
+---
+
+### **Extend to New Vision Models**
+
+Integrate newly released pretrained architectures into the existing pipeline with minimal code changes, enabling rapid experimentation and future model upgrades.

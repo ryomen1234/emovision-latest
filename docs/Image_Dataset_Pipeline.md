@@ -1,33 +1,67 @@
-Image Dataset Pipeline
-Overview
+# Image Dataset Pipeline
 
-A well-designed data pipeline is essential for training reliable deep learning models. In EmoVision, the image dataset pipeline is responsible for validating the dataset, preprocessing images, creating PyTorch datasets, and efficiently loading batches for training and evaluation.
+## **Overview**
 
-The pipeline is modular, allowing each stage to be maintained, tested, and extended independently.
+The **Image Dataset Pipeline** is responsible for preparing image data for model training and evaluation. It validates the dataset, applies preprocessing and data augmentation, creates PyTorch datasets, and efficiently loads mini-batches for training.
 
-Pipeline Workflow
+The pipeline is modular, making each stage easy to maintain, test, and extend independently.
 
-Raw Dataset
-     │
-     ▼
-Dataset Validation
-     │
-     ▼
-Image Transformations
-     │
-     ▼
-ImageFolder Dataset
-     │
-     ▼
-DataLoader
-     │
-     ▼
-Training & Evaluation
+---
 
-Dataset Organization
+## **The Problem**
 
-The project expects the dataset to follow the standard directory structure supported by torchvision.datasets.ImageFolder.
+Deep learning models rely heavily on consistent and reliable data preparation.
 
+Without a structured pipeline:
+
+- Missing or incorrectly organized datasets can cause training failures.
+- Inconsistent preprocessing leads to unreliable model comparisons.
+- Data loading becomes inefficient for large datasets.
+- Training code becomes tightly coupled with dataset logic.
+- Adding new datasets or preprocessing steps becomes difficult.
+
+A standardized data pipeline is essential for building a scalable and reproducible training workflow.
+
+---
+
+## **The Solution**
+
+EmoVision implements a modular image dataset pipeline that separates each stage of data preparation into independent components.
+
+The pipeline handles:
+
+- Dataset validation
+- Image preprocessing
+- Data augmentation
+- Dataset creation using `ImageFolder`
+- Efficient batch loading with `DataLoader`
+
+This design ensures that every benchmarked model receives the same input data, enabling fair comparisons while simplifying future maintenance and extensions.
+
+---
+
+## **How It Works**
+
+### **1. Dataset Validation**
+
+Before training begins, the dataset is validated to detect common issues that could interrupt the training process.
+
+The validation step checks for:
+
+- Dataset availability
+- Required directory structure
+- Presence of all emotion classes
+- Missing or empty class folders
+
+Early validation prevents unnecessary computation by identifying problems before model training starts.
+
+---
+
+### **2. Dataset Organization**
+
+The dataset follows the directory structure expected by `torchvision.datasets.ImageFolder`.
+
+```text
 data/
 ├── train/
 │   ├── angry/
@@ -46,97 +80,141 @@ data/
     ├── neutral/
     ├── sad/
     └── surprised/
+```
 
 Using this structure allows PyTorch to automatically assign labels based on folder names without requiring separate annotation files.
 
-Dataset Validation
+---
 
-Before training begins, the dataset is validated to detect common issues that could interrupt training or produce unreliable results.
+### **3. Image Preprocessing**
 
-The validation process checks for:
+Images are transformed into a format compatible with pretrained ImageNet models.
 
-Dataset availability
-Required directory structure
-Presence of all emotion classes
-Missing or empty class folders
+| Transformation | Purpose |
+|---------------|---------|
+| Resize | Resize images to the model's expected input size |
+| Random Horizontal Flip | Improve generalization through lightweight augmentation |
+| ToTensor | Convert images into PyTorch tensors |
+| Normalize | Normalize pixel values using ImageNet statistics |
 
-Running validation before training helps catch problems early and avoids wasting computational resources.
+Applying the same preprocessing pipeline to every model ensures consistent benchmarking.
 
-Image Preprocessing
+---
 
-Images are transformed into a format compatible with pretrained ImageNet models before being passed to the neural network.
+### **4. Data Augmentation**
 
-The preprocessing pipeline includes:
+To improve model generalization, lightweight augmentation is applied during training.
 
-| Transformation         | Purpose                                                |
-| ---------------------- | ------------------------------------------------------ |
-| Resize                 | Resize images to the model's expected input resolution |
-| Random Horizontal Flip | Increase dataset diversity and improve generalization  |
-| ToTensor               | Convert images into PyTorch tensors                    |
-| Normalize              | Scale pixel values using ImageNet statistics           |
+The current pipeline uses:
 
+- **Random Horizontal Flip**
 
-Each transformation is applied consistently to ensure that all models are trained under the same conditions.
+Facial expressions remain semantically correct after horizontal flipping, making it an effective augmentation technique without altering emotion labels.
 
-Why Data Augmentation?
+---
 
-Deep learning models often overfit when trained on limited datasets. To improve generalization, lightweight data augmentation is applied during training.
+### **5. Create the Dataset**
 
-The project currently uses horizontal flipping because facial expressions remain semantically valid after mirroring.
+The pipeline uses TorchVision's **ImageFolder** dataset class.
 
-This enables the model to learn more robust facial representations without modifying the underlying emotion labels.
+This provides several benefits:
 
-Creating the Dataset
+- Automatic class indexing
+- Native PyTorch integration
+- Minimal custom code
+- Easy dataset expansion
 
-The project uses TorchVision's ImageFolder class to load images directly from the directory structure.
+As long as the directory structure remains unchanged, new images can be added without modifying the loading logic.
 
-This provides several advantages:
+---
 
-Automatic class indexing
-Simple integration with PyTorch
-Minimal custom code
-Easy dataset expansion
+### **6. Load Training Batches**
 
-Since the dataset follows a standard layout, additional images can be added without changing the data loading logic.
+The dataset is wrapped with a PyTorch **DataLoader** for efficient training.
 
-DataLoader
+The DataLoader is responsible for:
 
-Once the dataset is created, it is wrapped by a DataLoader, which is responsible for efficiently supplying mini-batches during training.
+- Mini-batch generation
+- Dataset shuffling during training
+- Efficient memory management
+- Parallel data loading using worker processes
 
-The DataLoader provides:
+Separating dataset creation from data loading keeps the pipeline reusable across different training configurations.
 
-Mini-batch generation
-Dataset shuffling during training
-Efficient memory usage
-Parallel data loading through worker processes
+---
 
-Separating dataset creation from data loading keeps the pipeline modular and reusable.
+### **7. Pipeline Workflow**
 
-Integration with the Training Pipeline
+The complete data preparation workflow is illustrated below.
 
-The image dataset pipeline serves as the interface between raw image data and the model training process.
+```mermaid
+flowchart TD
+    A[Raw Dataset]
+    B[Dataset Validation]
+    C[Image Preprocessing]
+    D[ImageFolder Dataset]
+    E[DataLoader]
+    F[Training & Evaluation]
 
-Dataset
-    │
-Transforms
-    │
-ImageFolder
-    │
-DataLoader
-    │
-Training Loop
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
 
-This separation ensures that improvements to preprocessing or augmentation can be made without modifying the training logic.
+This modular workflow clearly separates data preparation from model training.
 
-Design Considerations
+---
 
-Several design decisions were made to keep the pipeline scalable and maintainable:
+### **8. Integration with the Training Pipeline**
 
-Use the standard ImageFolder API instead of implementing a custom dataset.
-Keep validation independent from preprocessing.
-Apply transformations through configurable pipelines.
-Maintain identical preprocessing across all benchmarked models for fair comparison.
+The dataset pipeline acts as the bridge between raw images and the model training process.
 
-These decisions make it straightforward to replace the dataset or introduce additional preprocessing techniques in the future.
+```mermaid
+flowchart LR
+    A[Dataset]
+    B[Image Transformations]
+    C[ImageFolder]
+    D[DataLoader]
+    E[Training Loop]
 
-    
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+```
+
+Because each stage is independent, preprocessing improvements can be introduced without modifying the training logic.
+
+---
+
+### **9. Design Considerations**
+
+Several design decisions make the pipeline scalable and maintainable:
+
+- Use the standard `ImageFolder` API instead of implementing a custom dataset.
+- Keep dataset validation independent from preprocessing.
+- Apply preprocessing through configurable transformation pipelines.
+- Maintain identical preprocessing across all benchmarked models for fair comparison.
+- Separate data preparation from model training for better modularity and reuse.
+
+---
+
+## **Use Cases**
+
+### **Train Vision Models**
+
+Prepare image datasets efficiently for training CNNs and Vision Transformers using a standardized preprocessing pipeline.
+
+---
+
+### **Benchmark Multiple Architectures**
+
+Ensure every model receives identical input data, enabling fair and reproducible performance comparisons.
+
+---
+
+### **Extend the Dataset Pipeline**
+
+Introduce new datasets, augmentations, or preprocessing techniques without changing the core training workflow.
