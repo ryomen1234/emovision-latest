@@ -211,18 +211,34 @@ python -m src.pipeline.main
 
 ---
 
-# 📈 Example Inference
+# 🚀 Inference
 
-```text
-Input Image : sample.jpg
+Run emotion prediction on any image using the trained model.
 
-Prediction  : Happy
+### Command
 
-Confidence  : 98.7%
+```bash
+python predict.py --image data/raw/test/angry/im1.png
 ```
 
-The inference pipeline automatically preprocesses the input image, loads the trained model, and predicts the most probable facial emotion.
+### Example Output
 
+```text
+==================================================
+Image      : data/raw/test/angry/im1.png
+Prediction : Angry
+Confidence : 97.37%
+Inference  : 2529.66 ms
+==================================================
+```
+
+### Features
+
+- Predict emotion from a single image
+- Displays prediction confidence
+- Reports inference time
+- Uses the best trained model automatically
+- Simple command-line interface
 ---
 
 ---
