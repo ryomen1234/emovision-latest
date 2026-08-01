@@ -88,7 +88,6 @@ The trained model predicts one of the following facial expressions.
 | **Configuration Validation** | Pydantic |
 | **Visualization** | Matplotlib |
 | **Experimentation** | Jupyter Notebook |
-| **Testing** | PyTest |
 | **Version Control** | Git & GitHub |
 
 ---
