@@ -10,6 +10,28 @@
 
 ---
 
+---
+
+# 📚 Table of Contents
+
+- 📖 Overview
+- ✨ Features
+- 🎯 Inference Demo
+- 📊 Results
+- 🏗️ Project Architecture
+- 📂 Dataset
+- 🔄 Data Preprocessing
+- 🧠 Models Benchmarked
+- 📈 Evaluation Metrics
+- ⚙️ Installation
+- 🚀 Usage
+- 📁 Project Structure
+- 💡 Key Learnings
+- ⚠️ Challenges
+- 🔮 Future Improvements
+
+---
+
 ## 📖 Overview
 
 **EmoVision** is a deep learning project that performs **Facial Emotion Recognition (FER)** by classifying facial images into one of seven emotion categories:
@@ -96,30 +118,8 @@ Includes Python-based testing scripts for validating individual pipeline compone
 The image below demonstrates emotion prediction on unseen facial images using the trained **ConvNeXt-Tiny** model.
 
 <p align="center">
-    <img src="artifacts/inference_demo.png" width="600">
+    <img src="artifacts/plots/inference_demo.png" width="600">
 </p>
-
----
-
-# 📚 Table of Contents
-
-- 📖 Overview
-- ✨ Features
-- 🎯 Inference Demo
-- 📊 Results
-- 🏗️ Project Architecture
-- 📂 Dataset
-- 🔄 Data Preprocessing
-- 🧠 Models Benchmarked
-- 📈 Evaluation Metrics
-- ⚙️ Installation
-- 🚀 Usage
-- 📁 Project Structure
-- 💡 Key Learnings
-- ⚠️ Challenges
-- 🔮 Future Improvements
-
----
 
 ## 🌍 Why Emotion Recognition?
 
